@@ -97,6 +97,64 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
    text-align:center;font-weight:900;letter-spacing:.35px;
  }
 }
+
+/* Product gallery: square carousel viewport on desktop, tablet and mobile */
+.variant-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:20px;
+ align-items:start;
+}
+.variant-card{min-width:0;width:100%;height:auto;align-self:start}
+.variant-images{
+ display:flex;
+ flex-wrap:nowrap;
+ gap:0;
+ width:100%;
+ aspect-ratio:1 / 1;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:0;
+ background:#e8e6e0;
+ scroll-snap-type:x mandatory;
+ scroll-behavior:smooth;
+ scrollbar-width:thin;
+ scrollbar-color:#b88d43 #d8d5cd;
+ -webkit-overflow-scrolling:touch;
+}
+.variant-images::-webkit-scrollbar{height:7px}
+.variant-images::-webkit-scrollbar-track{background:#d8d5cd}
+.variant-images::-webkit-scrollbar-thumb{background:#b88d43;border-radius:10px}
+.variant-thumb{
+ flex:0 0 100%;
+ width:100%;
+ height:100%;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ scroll-snap-align:start;
+ background:#e8e6e0;
+ border:0;
+}
+.variant-thumb img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:none;
+ aspect-ratio:auto;
+ object-fit:contain;
+}
+.variant-info{padding:18px}
+.variant-info p{min-height:0}
+@media(max-width:760px){
+ .variant-grid{grid-template-columns:1fr;gap:16px}
+ .variant-images{aspect-ratio:1 / 1}
+ .variant-thumb{flex-basis:100%;width:100%}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a><a class="mobile-wa-menu" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener">KONSULTASI WHATSAPP ↗</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
 <main><section class="hero" id="beranda"><div class="wrap"><div class="hero-in"><div class="eyebrow">Katalog digital • Kost 2026</div><h1>RUMINDO<br><em>Rumah Kos Modular.</em></h1><p>Solusi bangunan dengan sistem panel pracetak modular untuk membantu mewujudkan kebutuhan properti dan rumah kos yang fungsional, fleksibel, dan efisien.</p><div class="actions"><a class="btn" href="#produk">JELAJAHI PRODUK ↓</a><a class="btn alt" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF LENGKAP ↗</a></div><div class="hero-note">Profil • Teknologi • Pilihan tipe • Denah • Visual 3D • Kontak</div></div></div></section>
@@ -200,6 +258,64 @@ document.querySelectorAll('a[data-pdf-viewer]').forEach(a=>a.addEventListener('c
    background:#d8b36a;color:#17130b;border:0;
    text-align:center;font-weight:900;letter-spacing:.35px;
  }
+}
+
+/* Product gallery: square carousel viewport on desktop, tablet and mobile */
+.variant-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:20px;
+ align-items:start;
+}
+.variant-card{min-width:0;width:100%;height:auto;align-self:start}
+.variant-images{
+ display:flex;
+ flex-wrap:nowrap;
+ gap:0;
+ width:100%;
+ aspect-ratio:1 / 1;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:0;
+ background:#e8e6e0;
+ scroll-snap-type:x mandatory;
+ scroll-behavior:smooth;
+ scrollbar-width:thin;
+ scrollbar-color:#b88d43 #d8d5cd;
+ -webkit-overflow-scrolling:touch;
+}
+.variant-images::-webkit-scrollbar{height:7px}
+.variant-images::-webkit-scrollbar-track{background:#d8d5cd}
+.variant-images::-webkit-scrollbar-thumb{background:#b88d43;border-radius:10px}
+.variant-thumb{
+ flex:0 0 100%;
+ width:100%;
+ height:100%;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ scroll-snap-align:start;
+ background:#e8e6e0;
+ border:0;
+}
+.variant-thumb img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:none;
+ aspect-ratio:auto;
+ object-fit:contain;
+}
+.variant-info{padding:18px}
+.variant-info p{min-height:0}
+@media(max-width:760px){
+ .variant-grid{grid-template-columns:1fr;gap:16px}
+ .variant-images{aspect-ratio:1 / 1}
+ .variant-thumb{flex-basis:100%;width:100%}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
 </style>
 <script>
