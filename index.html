@@ -269,6 +269,58 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
  .variant-info{padding:14px 14px 16px;gap:8px}
  .variant-info .variant-wa{width:100%;justify-content:center}
 }
+
+/* Responsive profile cards and footer */
+@media(max-width:760px){
+  /* Profile cards stack vertically on phones and small tablets */
+  #profil .introgrid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px;
+  }
+  #profil .introcard{width:100%;min-width:0;padding:18px}
+  /* Footer content becomes a vertical stack */
+  footer{padding:24px 0 92px}
+  footer .foot{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:14px;
+  }
+  footer .foot>div{width:100%;line-height:1.6}
+  /* On mobile, show only the fixed WhatsApp bar button */
+  .wa-float{display:none !important}
+  .mobilebar{
+    display:flex !important;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:90;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:#101114f5;
+    border-top:1px solid var(--line);
+  }
+  .mobilebar .pdf{display:none !important}
+  .mobilebar .wa{
+    display:block;
+    width:100%;
+    flex:1 1 100%;
+    text-align:center;
+    padding:14px 12px;
+    font-size:13px;
+    border-radius:5px;
+  }
+}
+@media(min-width:761px){
+  /* Desktop floating WhatsApp stays visible during page scrolling */
+  .wa-float{display:inline-flex;align-items:center;justify-content:center;position:fixed}
+  .mobilebar{display:none !important}
+  footer .foot{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:space-between;
+  }
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a><a class="mobile-wa-menu" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener">KONSULTASI WHATSAPP ↗</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
 <main><section class="hero" id="beranda"><div class="wrap"><div class="hero-in"><div class="eyebrow">Katalog digital • Kost 2026</div><h1>RUMINDO<br><em>Rumah Kos Modular.</em></h1><p>Solusi bangunan dengan sistem panel pracetak modular untuk membantu mewujudkan kebutuhan properti dan rumah kos yang fungsional, fleksibel, dan efisien.</p><div class="actions"><a class="btn" href="#produk">JELAJAHI PRODUK ↓</a><a class="btn alt" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF LENGKAP ↗</a></div><div class="hero-note">Profil • Teknologi • Pilihan tipe • Denah • Visual 3D • Kontak</div></div></div></section>
@@ -544,6 +596,58 @@ document.querySelectorAll('a[data-pdf-viewer]').forEach(a=>a.addEventListener('c
 @media(max-width:760px){
  .variant-info{padding:14px 14px 16px;gap:8px}
  .variant-info .variant-wa{width:100%;justify-content:center}
+}
+
+/* Responsive profile cards and footer */
+@media(max-width:760px){
+  /* Profile cards stack vertically on phones and small tablets */
+  #profil .introgrid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px;
+  }
+  #profil .introcard{width:100%;min-width:0;padding:18px}
+  /* Footer content becomes a vertical stack */
+  footer{padding:24px 0 92px}
+  footer .foot{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:14px;
+  }
+  footer .foot>div{width:100%;line-height:1.6}
+  /* On mobile, show only the fixed WhatsApp bar button */
+  .wa-float{display:none !important}
+  .mobilebar{
+    display:flex !important;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:90;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:#101114f5;
+    border-top:1px solid var(--line);
+  }
+  .mobilebar .pdf{display:none !important}
+  .mobilebar .wa{
+    display:block;
+    width:100%;
+    flex:1 1 100%;
+    text-align:center;
+    padding:14px 12px;
+    font-size:13px;
+    border-radius:5px;
+  }
+}
+@media(min-width:761px){
+  /* Desktop floating WhatsApp stays visible during page scrolling */
+  .wa-float{display:inline-flex;align-items:center;justify-content:center;position:fixed}
+  .mobilebar{display:none !important}
+  footer .foot{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:space-between;
+  }
 }
 </style>
 <script>
