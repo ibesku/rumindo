@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#101114;--panel:#191a1f;--gold:#d8b36a;--white:#f8f6f0;--muted:#b9b5ad;--line:#ffffff20}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{width:min(1180px,92%);margin:auto}
 header{position:sticky;top:0;z-index:30;background:#101114ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;white-space:nowrap}.logo{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:20px}.brand small{display:block;color:#aaa;font-size:9px;font-weight:500;letter-spacing:1.4px}.links{display:flex;align-items:center;gap:18px;font-size:12px;color:#ddd}.links a:hover{color:var(--gold)}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;background:var(--gold);color:#17130b;border-radius:3px;font-size:12px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
-.hero{min-height:600px;display:flex;align-items:center;background:linear-gradient(90deg,#101114 0%,#101114e8 43%,#10111435 100%),url('assets/halaman-11.jpg') center/cover}.hero-in{padding:82px 0;max-width:690px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:590px;color:#ddd;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}.hero-note{font-size:12px;color:#aaa;margin-top:20px}
+.hero{min-height:600px;display:flex;align-items:center;background:linear-gradient(90deg,#101114 0%,#101114e8 43%,#10111435 100%),url('assets/halaman-01.jpg') center/cover}.hero-in{padding:82px 0;max-width:690px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:590px;color:#ddd;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}.hero-note{font-size:12px;color:#aaa;margin-top:20px}
 section{padding:76px 0}.section-head{max-width:720px;margin-bottom:30px}.section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}.introgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.introcard{background:var(--panel);border:1px solid var(--line);padding:25px}.introcard h3{color:var(--gold);margin:0 0 9px}.introcard p{margin:0;color:#ccc;font-size:14px}
 .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pagecard{background:var(--panel);border:1px solid var(--line);overflow:hidden}.pagecard a{display:block}.pagecard img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#e9e9e9}.pagecaption{padding:13px 15px;font-size:13px;font-weight:700}.pagecaption small{display:block;color:var(--gold);font-weight:500;margin-bottom:4px}
 .light{background:#eeece6;color:#191a1d}.light .section-head p{color:#5d5e60}.light .eyebrow{color:#8a642a}.typegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.typebox{background:#fff;color:#17191c;overflow:hidden}.typebox img{width:100%;aspect-ratio:16/10;object-fit:cover}.typebody{padding:18px 20px}.typebody h3{margin:0 0 5px}.typebody p{font-size:13px;color:#666;margin:0}.pill{display:inline-block;margin-top:10px;padding:4px 9px;background:#f3ead8;color:#72521d;font-size:10px;font-weight:900;letter-spacing:.7px}
@@ -321,6 +321,71 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
     justify-content:space-between;
   }
 }
+
+/* FINAL scoped responsive corrections requested: profile, footer, hero, tablet nav */
+@media(max-width:760px){
+  /* Profile visual cards (pages 2, 3, 4) stack vertically */
+  #profil .pages{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+  }
+  #profil .pages .pagecard{width:100%;min-width:0}
+  #profil .pages .pagecard img{width:100%;height:auto;object-fit:contain}
+  /* Footer content centered on mobile */
+  footer .foot{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:14px !important;
+  }
+  footer .foot>div{
+    width:100%;
+    text-align:center !important;
+  }
+}
+/* Use hamburger as soon as full navigation no longer fits (tablet and phone) */
+@media(max-width:1050px){
+  .nav{position:relative;flex-wrap:nowrap;gap:10px}
+  .brand-logo{height:42px;max-width:min(36vw,260px)}
+  .nav>.navbtn{display:none !important}
+  .hamburger{display:block !important;flex:0 0 48px;width:48px;height:42px}
+  .links{
+    display:none;
+    position:absolute;
+    top:calc(100% + 1px);
+    left:0;right:0;
+    z-index:80;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:10px 14px;
+    background:#15161a;
+    border:1px solid #d8b36a55;
+    box-shadow:0 12px 25px #0008;
+    font-size:13px;
+  }
+  .links.open{display:flex !important}
+  .links>a{display:block !important;padding:12px 10px;border-bottom:1px solid #ffffff16}
+  .links>a:last-child{border-bottom:0}
+  .links .mobile-wa-menu{
+    display:block !important;
+    margin-top:10px;
+    padding:13px 12px;
+    background:#d8b36a;
+    color:#17130b;
+    text-align:center;
+    font-weight:900;
+    border:0;
+  }
+}
+@media(min-width:1051px){
+  .hamburger{display:none !important}
+  .links{display:flex !important;position:static}
+  .nav>.navbtn{display:inline-flex !important}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a><a class="mobile-wa-menu" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener">KONSULTASI WHATSAPP ↗</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
 <main><section class="hero" id="beranda"><div class="wrap"><div class="hero-in"><div class="eyebrow">Katalog digital • Kost 2026</div><h1>RUMINDO<br><em>Rumah Kos Modular.</em></h1><p>Solusi bangunan dengan sistem panel pracetak modular untuk membantu mewujudkan kebutuhan properti dan rumah kos yang fungsional, fleksibel, dan efisien.</p><div class="actions"><a class="btn" href="#produk">JELAJAHI PRODUK ↓</a><a class="btn alt" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF LENGKAP ↗</a></div><div class="hero-note">Profil • Teknologi • Pilihan tipe • Denah • Visual 3D • Kontak</div></div></div></section>
@@ -337,7 +402,7 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
 </article>
 </div></div></section>
 <section id="furnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan A / Full Furnished</div><h2>Pilih tipe kamar full furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Setiap pilihan dilengkapi gambar katalog dan tombol WhatsApp dengan pesan sesuai tipe pilihan Anda.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-11.jpg" data-image-preview><img src="assets/halaman-11.jpg" alt="3×3 Standard - halaman katalog 11" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-12.jpg" data-image-preview><img src="assets/halaman-12.jpg" alt="3×3 Standard - halaman katalog 12" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-13.jpg" data-image-preview><img src="assets/halaman-13.jpg" alt="3×3 Standard - halaman katalog 13" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard, termasuk visual, denah, dan interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-14.jpg" data-image-preview><img src="assets/halaman-14.jpg" alt="3×3 Mezzanine - halaman katalog 14" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-15.jpg" data-image-preview><img src="assets/halaman-15.jpg" alt="3×3 Mezzanine - halaman katalog 15" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-16.jpg" data-image-preview><img src="assets/halaman-16.jpg" alt="3×6 Standard - halaman katalog 16" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-17.jpg" data-image-preview><img src="assets/halaman-17.jpg" alt="3×6 Standard - halaman katalog 17" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-18.jpg" data-image-preview><img src="assets/halaman-18.jpg" alt="3×6 Standard - halaman katalog 18" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard, termasuk denah dan visual interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-19.jpg" data-image-preview><img src="assets/halaman-19.jpg" alt="3×6 Mezzanine - halaman katalog 19" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-20.jpg" data-image-preview><img src="assets/halaman-20.jpg" alt="3×6 Mezzanine - halaman katalog 20" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-21.jpg" data-image-preview><img src="assets/halaman-21.jpg" alt="3×6 Mezzanine - halaman katalog 21" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#produk">← Kembali ke pilihan produk</a></p></div></section><section class="light" id="nonfurnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan B / Non Furnished</div><h2>Pilih tipe kamar non-furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Tombol WhatsApp akan menyertakan tipe yang Anda pilih agar tim kami dapat menindaklanjuti dengan tepat.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-23.jpg" data-image-preview><img src="assets/halaman-23.jpg" alt="3×3 Standard - halaman katalog 23" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-24.jpg" data-image-preview><img src="assets/halaman-24.jpg" alt="3×3 Standard - halaman katalog 24" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-25.jpg" data-image-preview><img src="assets/halaman-25.jpg" alt="3×3 Mezzanine - halaman katalog 25" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-26.jpg" data-image-preview><img src="assets/halaman-26.jpg" alt="3×3 Mezzanine - halaman katalog 26" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-27.jpg" data-image-preview><img src="assets/halaman-27.jpg" alt="3×6 Standard - halaman katalog 27" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-28.jpg" data-image-preview><img src="assets/halaman-28.jpg" alt="3×6 Standard - halaman katalog 28" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-29.jpg" data-image-preview><img src="assets/halaman-29.jpg" alt="3×6 Mezzanine - halaman katalog 29" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-30.jpg" data-image-preview><img src="assets/halaman-30.jpg" alt="3×6 Mezzanine - halaman katalog 30" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#produk">← Kembali ke pilihan produk</a></p></div></section>
-<section id="kontak"><div class="wrap"><div class="contact"><div><div class="eyebrow">06 / Hubungi RUMINDO</div><h2>Diskusikan rencana rumah kos Anda.</h2><p>Hubungi tim RUMINDO untuk membahas pilihan tipe, kebutuhan lahan, spesifikasi, dan rencana proyek.</p><p style="margin-top:12px">WhatsApp: 0813-1595-3328<br>Instagram: @alusindo_kontraktor29<br>Alamat: Jl. Amd Pr. Jaya No.36, Pd. Bahar, Karang Tengah, Kota Tangerang</p></div><a class="btn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20sudah%20melihat%20katalog%20digital%20Rumindo%20Kost%202026.%20Saya%20ingin%20konsultasi.">CHAT WHATSAPP ↗</a></div><div style="margin-top:20px"></div></div></section></main>
+<section id="kontak"><div class="wrap"><div class="contact"><div><div class="eyebrow">06 / Hubungi RUMINDO</div><h2>Diskusikan rencana rumah kos Anda.</h2><p>Hubungi tim RUMINDO untuk membahas pilihan tipe, kebutuhan lahan, spesifikasi, dan rencana proyek.</p><p style="margin-top:12px">WhatsApp: 0813-1595-3328<br>Instagram: @alusindo_kontraktor29<br>Alamat: Jl. Amd Pr. Jaya No.36, Pd. Bahar, Karang Tengah, Kota Tangerang</p></div><a class="btn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20sudah%20melihat%20katalog%20digital%20Rumindo%20Kost%202026.%20Saya%20ingin%20konsultasi.">CHAT WHATSAPP ↗</a></div><div style="margin-top:20px"><a href="assets/halaman-31.jpg" target="_blank" style="color:var(--gold);font-size:13px">Lihat halaman kontak asli pada katalog ↗</a></div></div></section></main>
 <footer><div class="wrap foot"><div><strong style="color:#e7c77f;letter-spacing:2px">RUMINDO</strong><br>Rumah Instant Indonesia</div><div>Katalog digital RUMINDO Kost 2026<br>Materi visual bersumber dari katalog yang diberikan.</div><div>© 2026 RUMINDO</div></div></footer>
 <a class="wa-float" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20tertarik%20dengan%20katalog%20rumah%20kos.">☏ WhatsApp</a><div class="mobilebar"><a class="pdf" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF</a><a class="wa" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">CHAT WHATSAPP</a></div>
 <div class="pdf-modal" id="pdfModal" aria-hidden="true"><div class="pdf-shell" role="dialog" aria-modal="true" aria-label="Katalog PDF RUMINDO">
@@ -648,6 +713,71 @@ document.querySelectorAll('a[data-pdf-viewer]').forEach(a=>a.addEventListener('c
     align-items:flex-start;
     justify-content:space-between;
   }
+}
+
+/* FINAL scoped responsive corrections requested: profile, footer, hero, tablet nav */
+@media(max-width:760px){
+  /* Profile visual cards (pages 2, 3, 4) stack vertically */
+  #profil .pages{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+  }
+  #profil .pages .pagecard{width:100%;min-width:0}
+  #profil .pages .pagecard img{width:100%;height:auto;object-fit:contain}
+  /* Footer content centered on mobile */
+  footer .foot{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:14px !important;
+  }
+  footer .foot>div{
+    width:100%;
+    text-align:center !important;
+  }
+}
+/* Use hamburger as soon as full navigation no longer fits (tablet and phone) */
+@media(max-width:1050px){
+  .nav{position:relative;flex-wrap:nowrap;gap:10px}
+  .brand-logo{height:42px;max-width:min(36vw,260px)}
+  .nav>.navbtn{display:none !important}
+  .hamburger{display:block !important;flex:0 0 48px;width:48px;height:42px}
+  .links{
+    display:none;
+    position:absolute;
+    top:calc(100% + 1px);
+    left:0;right:0;
+    z-index:80;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:10px 14px;
+    background:#15161a;
+    border:1px solid #d8b36a55;
+    box-shadow:0 12px 25px #0008;
+    font-size:13px;
+  }
+  .links.open{display:flex !important}
+  .links>a{display:block !important;padding:12px 10px;border-bottom:1px solid #ffffff16}
+  .links>a:last-child{border-bottom:0}
+  .links .mobile-wa-menu{
+    display:block !important;
+    margin-top:10px;
+    padding:13px 12px;
+    background:#d8b36a;
+    color:#17130b;
+    text-align:center;
+    font-weight:900;
+    border:0;
+  }
+}
+@media(min-width:1051px){
+  .hamburger{display:none !important}
+  .links{display:flex !important;position:static}
+  .nav>.navbtn{display:inline-flex !important}
 }
 </style>
 <script>
