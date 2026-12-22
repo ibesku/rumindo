@@ -407,6 +407,115 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
  .contact-link{min-width:82px;font-size:11px}
  .contact-icon{width:50px;height:50px}
 }
+
+/* MOBILE PRODUCT DISPLAY UPDATE — scoped to product chooser and variant sections */
+@media(max-width:760px){
+  /* Show both product paths immediately: compact selector above the catalog image */
+  #produk .product-choices{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  #produk .product-choice{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:#191a1f;
+    color:#f8f6f0;
+    border:1px solid #d8b36a66;
+  }
+  #produk .product-choice .choice-content{
+    order:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:7px;
+    padding:10px;
+  }
+  #produk .product-choice .choice-index{font-size:9px;letter-spacing:1.2px}
+  #produk .product-choice .choice-content h3{
+    order:0;margin:0;color:#f8f6f0;font-size:14px;line-height:1.2;
+  }
+  #produk .product-choice .choice-content p{display:none}
+  #produk .product-choice .choice-btn{
+    order:1;display:flex;justify-content:center;align-items:center;
+    min-height:42px;padding:8px 7px;text-align:center;
+    font-size:9px;line-height:1.25;white-space:normal;
+    background:#d8b36a;color:#17130b;border:0;
+  }
+  #produk .product-choice>img{
+    order:1;width:100%;height:auto;aspect-ratio:1/1;
+    object-fit:cover;background:#e9e9e9;
+  }
+
+  /* Four product types: two-column mobile catalog like the supplied reference */
+  #furnished .variant-grid,
+  #nonfurnished .variant-grid{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+    align-items:start;
+  }
+  #furnished .variant-card,
+  #nonfurnished .variant-card{
+    min-width:0;width:100%;height:auto;
+    border:1px solid #d8b36a55;
+    background:#191a1f;
+  }
+  #furnished .variant-images,
+  #nonfurnished .variant-images{
+    width:100%;aspect-ratio:1/1;height:auto;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  #furnished .variant-thumb,
+  #nonfurnished .variant-thumb{
+    flex:0 0 100%;width:100%;height:100%;
+  }
+  #furnished .variant-thumb img,
+  #nonfurnished .variant-thumb img{
+    width:100%;height:100%;aspect-ratio:1/1;
+    object-fit:cover;
+  }
+  #furnished .variant-info,
+  #nonfurnished .variant-info{
+    padding:10px 8px 11px;gap:7px;
+    align-items:stretch;text-align:left;
+  }
+  #furnished .variant-info h3,
+  #nonfurnished .variant-info h3{
+    font-size:14px;line-height:1.25;text-align:left;
+  }
+  #furnished .variant-info p,
+  #nonfurnished .variant-info p{
+    font-size:11px;line-height:1.4;text-align:left;
+  }
+  #furnished .variant-info .variant-wa,
+  #nonfurnished .variant-info .variant-wa{
+    width:100%;min-height:39px;margin-top:2px;
+    padding:8px 6px;font-size:9px;line-height:1.25;
+    text-align:center;justify-content:center;
+  }
+  #furnished .back-products,
+  #nonfurnished .back-products{
+    margin-top:18px;text-align:center;
+  }
+  #furnished .back-products a,
+  #nonfurnished .back-products a{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:48px;padding:12px 14px;
+    border:1px solid #d8b36a;background:#d8b36a;color:#17130b;
+    font-size:11px;font-weight:900;letter-spacing:.35px;
+  }
+}
+@media(max-width:380px){
+  #produk .product-choice .choice-content h3{font-size:12px}
+  #produk .product-choice .choice-btn{font-size:8px;padding:7px 5px}
+  #furnished .variant-info h3,#nonfurnished .variant-info h3{font-size:12px}
+  #furnished .variant-info p,#nonfurnished .variant-info p{font-size:10px}
+  #furnished .variant-info .variant-wa,#nonfurnished .variant-info .variant-wa{font-size:8px}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a><a class="mobile-wa-menu" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener">KONSULTASI WHATSAPP ↗</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
 <main><section class="hero" id="beranda"><div class="wrap"><div class="hero-in"><div class="eyebrow">Katalog digital • Kost 2026</div><h1>RUMINDO<br><em>Rumah Kos Modular.</em></h1><p>Solusi bangunan dengan sistem panel pracetak modular untuk membantu mewujudkan kebutuhan properti dan rumah kos yang fungsional, fleksibel, dan efisien.</p><div class="actions"><a class="btn" href="#produk">JELAJAHI PRODUK ↓</a><a class="btn alt" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF LENGKAP ↗</a></div><div class="hero-note">Profil • Teknologi • Pilihan tipe • Denah • Visual 3D • Kontak</div></div></div></section>
@@ -422,7 +531,7 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
  <div class="choice-content"><span class="choice-index">PILIHAN B</span><h3>Rumah Kos Non Furnished</h3><p>Konsep kamar tanpa kelengkapan furnitur. Memberi keleluasaan untuk menentukan isi dan penataan kamar sendiri.</p><a class="choice-btn" href="#nonfurnished">LIHAT PILIHAN NON FURNISHED ↗</a></div>
 </article>
 </div></div></section>
-<section id="furnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan A / Full Furnished</div><h2>Pilih tipe kamar full furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Setiap pilihan dilengkapi gambar katalog dan tombol WhatsApp dengan pesan sesuai tipe pilihan Anda.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-11.jpg" data-image-preview><img src="assets/halaman-11.jpg" alt="3×3 Standard - halaman katalog 11" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-12.jpg" data-image-preview><img src="assets/halaman-12.jpg" alt="3×3 Standard - halaman katalog 12" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-13.jpg" data-image-preview><img src="assets/halaman-13.jpg" alt="3×3 Standard - halaman katalog 13" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard, termasuk visual, denah, dan interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-14.jpg" data-image-preview><img src="assets/halaman-14.jpg" alt="3×3 Mezzanine - halaman katalog 14" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-15.jpg" data-image-preview><img src="assets/halaman-15.jpg" alt="3×3 Mezzanine - halaman katalog 15" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-16.jpg" data-image-preview><img src="assets/halaman-16.jpg" alt="3×6 Standard - halaman katalog 16" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-17.jpg" data-image-preview><img src="assets/halaman-17.jpg" alt="3×6 Standard - halaman katalog 17" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-18.jpg" data-image-preview><img src="assets/halaman-18.jpg" alt="3×6 Standard - halaman katalog 18" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard, termasuk denah dan visual interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-19.jpg" data-image-preview><img src="assets/halaman-19.jpg" alt="3×6 Mezzanine - halaman katalog 19" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-20.jpg" data-image-preview><img src="assets/halaman-20.jpg" alt="3×6 Mezzanine - halaman katalog 20" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-21.jpg" data-image-preview><img src="assets/halaman-21.jpg" alt="3×6 Mezzanine - halaman katalog 21" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#produk">← Kembali ke pilihan produk</a></p></div></section><section class="light" id="nonfurnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan B / Non Furnished</div><h2>Pilih tipe kamar non-furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Tombol WhatsApp akan menyertakan tipe yang Anda pilih agar tim kami dapat menindaklanjuti dengan tepat.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-23.jpg" data-image-preview><img src="assets/halaman-23.jpg" alt="3×3 Standard - halaman katalog 23" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-24.jpg" data-image-preview><img src="assets/halaman-24.jpg" alt="3×3 Standard - halaman katalog 24" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-25.jpg" data-image-preview><img src="assets/halaman-25.jpg" alt="3×3 Mezzanine - halaman katalog 25" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-26.jpg" data-image-preview><img src="assets/halaman-26.jpg" alt="3×3 Mezzanine - halaman katalog 26" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-27.jpg" data-image-preview><img src="assets/halaman-27.jpg" alt="3×6 Standard - halaman katalog 27" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-28.jpg" data-image-preview><img src="assets/halaman-28.jpg" alt="3×6 Standard - halaman katalog 28" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-29.jpg" data-image-preview><img src="assets/halaman-29.jpg" alt="3×6 Mezzanine - halaman katalog 29" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-30.jpg" data-image-preview><img src="assets/halaman-30.jpg" alt="3×6 Mezzanine - halaman katalog 30" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#produk">← Kembali ke pilihan produk</a></p></div></section>
+<section id="furnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan A / Full Furnished</div><h2>Pilih tipe kamar full furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Setiap pilihan dilengkapi gambar katalog dan tombol WhatsApp dengan pesan sesuai tipe pilihan Anda.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-11.jpg" data-image-preview><img src="assets/halaman-11.jpg" alt="3×3 Standard - halaman katalog 11" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-12.jpg" data-image-preview><img src="assets/halaman-12.jpg" alt="3×3 Standard - halaman katalog 12" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-13.jpg" data-image-preview><img src="assets/halaman-13.jpg" alt="3×3 Standard - halaman katalog 13" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard, termasuk visual, denah, dan interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-14.jpg" data-image-preview><img src="assets/halaman-14.jpg" alt="3×3 Mezzanine - halaman katalog 14" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-15.jpg" data-image-preview><img src="assets/halaman-15.jpg" alt="3×3 Mezzanine - halaman katalog 15" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-16.jpg" data-image-preview><img src="assets/halaman-16.jpg" alt="3×6 Standard - halaman katalog 16" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-17.jpg" data-image-preview><img src="assets/halaman-17.jpg" alt="3×6 Standard - halaman katalog 17" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-18.jpg" data-image-preview><img src="assets/halaman-18.jpg" alt="3×6 Standard - halaman katalog 18" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard, termasuk denah dan visual interior.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-19.jpg" data-image-preview><img src="assets/halaman-19.jpg" alt="3×6 Mezzanine - halaman katalog 19" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-20.jpg" data-image-preview><img src="assets/halaman-20.jpg" alt="3×6 Mezzanine - halaman katalog 20" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-21.jpg" data-image-preview><img src="assets/halaman-21.jpg" alt="3×6 Mezzanine - halaman katalog 21" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Full%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#nonfurnished">LIHAT 4 PRODUK NON FURNISHED →</a></p></div></section><section class="light" id="nonfurnished"><div class="wrap"><div class="section-head"><div class="eyebrow">Pilihan B / Non Furnished</div><h2>Pilih tipe kamar non-furnished.</h2><p>Pilih ukuran dan konfigurasi ruang. Tombol WhatsApp akan menyertakan tipe yang Anda pilih agar tim kami dapat menindaklanjuti dengan tepat.</p></div><div class="variant-grid"><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-23.jpg" data-image-preview><img src="assets/halaman-23.jpg" alt="3×3 Standard - halaman katalog 23" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-24.jpg" data-image-preview><img src="assets/halaman-24.jpg" alt="3×3 Standard - halaman katalog 24" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Standard</h3><p>Kamar ukuran 3×3 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-25.jpg" data-image-preview><img src="assets/halaman-25.jpg" alt="3×3 Mezzanine - halaman katalog 25" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-26.jpg" data-image-preview><img src="assets/halaman-26.jpg" alt="3×3 Mezzanine - halaman katalog 26" loading="lazy"></a></div><div class="variant-info"><h3>3×3 Mezzanine</h3><p>Kamar ukuran 3×3 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%973%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-27.jpg" data-image-preview><img src="assets/halaman-27.jpg" alt="3×6 Standard - halaman katalog 27" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-28.jpg" data-image-preview><img src="assets/halaman-28.jpg" alt="3×6 Standard - halaman katalog 28" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Standard</h3><p>Kamar ukuran 3×6 dengan konfigurasi standard tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Standard.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article><article class="variant-card"><div class="variant-images"><a class="variant-thumb" href="assets/halaman-29.jpg" data-image-preview><img src="assets/halaman-29.jpg" alt="3×6 Mezzanine - halaman katalog 29" loading="lazy"></a><a class="variant-thumb" href="assets/halaman-30.jpg" data-image-preview><img src="assets/halaman-30.jpg" alt="3×6 Mezzanine - halaman katalog 30" loading="lazy"></a></div><div class="variant-info"><h3>3×6 Mezzanine</h3><p>Kamar ukuran 3×6 dengan area mezzanine tanpa furnitur.</p><a class="variant-wa" href="https://wa.me/6281315953328?text=Halo%20RUMINDO%2C%20saya%20tertarik%20dengan%20Rumah%20Kos%20Non%20Furnished%2C%20tipe%203%C3%976%20Mezzanine.%20Mohon%20informasi%20spesifikasi%20dan%20penawaran." target="_blank" rel="noopener">TANYAKAN TIPE INI VIA WHATSAPP ↗</a></div></article></div><p class="back-products"><a href="#furnished">← LIHAT 4 PRODUK FULL FURNISHED</a></p></div></section>
 <section id="kontak"><div class="wrap"><div class="contact"><div class="contact-copy"><div class="eyebrow">06 / Hubungi RUMINDO</div><h2>Diskusikan rencana rumah kos Anda.</h2><p>Hubungi tim RUMINDO untuk membahas pilihan tipe, kebutuhan lahan, spesifikasi, dan rencana proyek.</p></div><div class="contact-links" aria-label="Kontak RUMINDO"><a class="contact-link" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener" aria-label="Hubungi RUMINDO melalui WhatsApp"><span class="contact-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9A8.4 8.4 0 1 1 20.5 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.7 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.8-4-2.2-1.2-1.1-2-2.5-2.2-3.5-.2-.9.1-1.7.6-2.3Z" fill="currentColor"/></svg></span><span>Chat WhatsApp</span></a><a class="contact-link" href="https://www.instagram.com/alusindo_kontraktor29/" target="_blank" rel="noopener" aria-label="Instagram RUMINDO"><span class="contact-icon instagram-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/></svg></span><span>DM Instagram</span></a><a class="contact-link" href="https://maps.app.goo.gl/UEjsuicWZoEviS2H6" target="_blank" rel="noopener" aria-label="Lokasi RUMINDO di Google Maps"><span class="contact-icon maps-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span>Lokasi Kantor</span></a></div></div><div style="margin-top:20px"></div></div></section></main>
 <footer><div class="wrap foot"><div><strong style="color:#e7c77f;letter-spacing:2px">RUMINDO</strong><br>Rumah Instant Indonesia</div><div>Katalog digital RUMINDO Kost 2026<br>Materi visual bersumber dari katalog yang diberikan.</div><div>© 2026 RUMINDO</div></div></footer>
 <a class="wa-float" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20tertarik%20dengan%20katalog%20rumah%20kos.">☏ WhatsApp</a><div class="mobilebar"><a class="pdf" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF</a><a class="wa" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">CHAT WHATSAPP</a></div>
