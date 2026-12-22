@@ -53,8 +53,52 @@ footer{padding:30px 0 90px;border-top:1px solid var(--line);font-size:12px;color
 .light .variant-card{background:#fff;color:#17191c;border-color:#d9d5cc}.light .variant-info p{color:#5f6062}
 .back-products{margin-top:22px}.back-products a{color:var(--gold);font-weight:700;font-size:13px}
 @media(max-width:700px){.tech-slider .pagecard{flex-basis:78vw}.product-choices,.variant-grid{grid-template-columns:1fr}.choice-content p{min-height:0}.variant-images{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Responsive product cards: no empty placeholder columns; images scroll horizontally */
+.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.variant-card{min-width:0;width:100%;height:auto;align-self:start}
+.variant-images{
+ display:flex;flex-wrap:nowrap;gap:10px;align-items:stretch;
+ overflow-x:auto;overflow-y:hidden;max-width:100%;
+ padding:10px;background:#e8e6e0;
+ scroll-snap-type:x mandatory;scrollbar-width:thin;
+ scrollbar-color:#b88d43 #d8d5cd;
+ -webkit-overflow-scrolling:touch;
+}
+.variant-images::-webkit-scrollbar{height:8px}
+.variant-images::-webkit-scrollbar-track{background:#d8d5cd;border-radius:10px}
+.variant-images::-webkit-scrollbar-thumb{background:#b88d43;border-radius:10px}
+.variant-thumb{
+ flex:0 0 calc(50% - 5px);width:calc(50% - 5px);min-width:0;
+ display:flex;align-items:center;justify-content:center;
+ scroll-snap-align:start;background:#fff;border:1px solid #d3d0c8;
+}
+.variant-thumb img{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:auto;object-fit:contain}
+.variant-info{padding:20px}
+.variant-info p{min-height:0}
+@media(max-width:760px){
+ .variant-grid{grid-template-columns:1fr;gap:16px}
+ .variant-thumb{flex-basis:78%;width:78%}
+ .variant-thumb img{max-height:340px}
+ .variant-images{gap:8px;padding:8px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .variant-thumb{flex-basis:70%;width:70%}
+}
+
+/* Konsultasi WhatsApp masuk ke dalam menu hamburger pada layar kecil */
+.mobile-wa-menu{display:none}
+@media(max-width:600px){
+ .nav>.navbtn{display:none}
+ .links.open .mobile-wa-menu{
+   display:block;margin-top:10px;padding:13px 12px;
+   background:#d8b36a;color:#17130b;border:0;
+   text-align:center;font-weight:900;letter-spacing:.35px;
+ }
+}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#beranda" aria-label="RUMINDO - Rumah Instant Indonesia"><img class="brand-logo" src="assets/rumindo-logo-banner.webp" alt="RUMINDO Rumah Instant Indonesia"></a><nav class="links"><a href="#profil">Profil</a><a href="#teknologi">Teknologi</a><a href="#produk">Produk</a><a href="#furnished">Furnished</a><a href="#nonfurnished">Non-Furnished</a><a href="#kontak">Kontak</a><a class="mobile-wa-menu" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos." target="_blank" rel="noopener">KONSULTASI WHATSAPP ↗</a></nav><button class="hamburger" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="navbtn" href="https://wa.me/6281315953328?text=Halo%20Rumindo%2C%20saya%20ingin%20konsultasi%20rumah%20kos.">KONSULTASI WA ↗</a></div></header>
 <main><section class="hero" id="beranda"><div class="wrap"><div class="hero-in"><div class="eyebrow">Katalog digital • Kost 2026</div><h1>RUMINDO<br><em>Rumah Kos Modular.</em></h1><p>Solusi bangunan dengan sistem panel pracetak modular untuk membantu mewujudkan kebutuhan properti dan rumah kos yang fungsional, fleksibel, dan efisien.</p><div class="actions"><a class="btn" href="#produk">JELAJAHI PRODUK ↓</a><a class="btn alt" href="Katalog-Rumindo-Kost-2026.pdf" data-pdf-viewer>BUKA PDF LENGKAP ↗</a></div><div class="hero-note">Profil • Teknologi • Pilihan tipe • Denah • Visual 3D • Kontak</div></div></div></section>
 <section id="profil"><div class="wrap"><div class="section-head"><div class="eyebrow">01 / Profil RUMINDO</div><h2>Mengenal Rumah Instant Indonesia.</h2><p>Bagian ini mengikuti pengenalan, latar belakang, serta visi dan misi yang disampaikan dalam katalog RUMINDO.</p></div><div class="introgrid"><article class="introcard"><h3>Apa itu RUMINDO?</h3><p>RUMINDO (Rumah Instant Indonesia) merupakan inovasi konstruksi bangunan rumah tinggal dengan sistem modular pracetak yang menawarkan percepatan waktu, kemudahan pemasangan, efisiensi mobilitas, serta produk yang tahan lama dan kuat.</p></article><article class="introcard"><h3>Tentang Kami</h3><p>RUMINDO berkomitmen membantu mewujudkan bangunan yang indah, kokoh, nyaman, dan efisien, didukung pengalaman kerja serta tenaga ahli yang terampil dalam bidangnya.</p></article></div><div class="pages" style="margin-top:20px"><article class="pagecard"><a href="assets/halaman-02.jpg" data-image-preview><img src="assets/halaman-02.jpg" loading="lazy" alt="Apa Itu RUMINDO?"></a><div class="pagecaption">Apa Itu RUMINDO?</div></article><article class="pagecard"><a href="assets/halaman-03.jpg" data-image-preview><img src="assets/halaman-03.jpg" loading="lazy" alt="Latar Belakang"></a><div class="pagecaption">Latar Belakang</div></article><article class="pagecard"><a href="assets/halaman-04.jpg" data-image-preview><img src="assets/halaman-04.jpg" loading="lazy" alt="Tentang Kami"></a><div class="pagecaption">Tentang Kami</div></article></div></div></section><section id="teknologi"><div class="wrap"><div class="section-head"><div class="eyebrow">02 / Teknologi & keunggulan</div><h2>Kenali sistem, bahan, dan keunggulan panel RUMINDO.</h2><p>Rangkuman visual mengikuti bagian spesifikasi bahan, keunggulan, kelebihan, pengujian panel, dan kategori produk pada katalog.</p></div><div class="tech-slider"><article class="pagecard"><a href="assets/halaman-05.jpg" data-image-preview><img src="assets/halaman-05.jpg" loading="lazy" alt="Spesifikasi Bahan"></a><div class="pagecaption">Spesifikasi Bahan</div></article><article class="pagecard"><a href="assets/halaman-06.jpg" data-image-preview><img src="assets/halaman-06.jpg" loading="lazy" alt="Keunggulan RUMINDO"></a><div class="pagecaption">Keunggulan RUMINDO</div></article><article class="pagecard"><a href="assets/halaman-07.jpg" data-image-preview><img src="assets/halaman-07.jpg" loading="lazy" alt="Kelebihan RUMINDO"></a><div class="pagecaption">Kelebihan RUMINDO</div></article><article class="pagecard"><a href="assets/halaman-08.jpg" data-image-preview><img src="assets/halaman-08.jpg" loading="lazy" alt="Pengujian Panel RUMINDO"></a><div class="pagecaption">Pengujian Panel RUMINDO</div></article><article class="pagecard"><a href="assets/halaman-09.jpg" data-image-preview><img src="assets/halaman-09.jpg" loading="lazy" alt="Produk RUMINDO"></a><div class="pagecaption">Produk RUMINDO</div></article></div></div></section><section class="light" id="produk"><div class="wrap">
 <div class="section-head"><div class="eyebrow">03 / Pilih Produk RUMINDO</div><h2>Pilih konsep rumah kos yang Anda butuhkan.</h2><p>Pilih paket berdasarkan kebutuhan Anda. Setelah memilih, Anda dapat melihat pilihan tipe kamar dan langsung mengirim pertanyaan melalui WhatsApp.</p></div>
@@ -113,6 +157,50 @@ document.querySelectorAll('a[data-pdf-viewer]').forEach(a=>a.addEventListener('c
 .light .variant-card{background:#fff;color:#17191c;border-color:#d9d5cc}.light .variant-info p{color:#5f6062}
 .back-products{margin-top:22px}.back-products a{color:var(--gold);font-weight:700;font-size:13px}
 @media(max-width:700px){.tech-slider .pagecard{flex-basis:78vw}.product-choices,.variant-grid{grid-template-columns:1fr}.choice-content p{min-height:0}.variant-images{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Responsive product cards: no empty placeholder columns; images scroll horizontally */
+.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.variant-card{min-width:0;width:100%;height:auto;align-self:start}
+.variant-images{
+ display:flex;flex-wrap:nowrap;gap:10px;align-items:stretch;
+ overflow-x:auto;overflow-y:hidden;max-width:100%;
+ padding:10px;background:#e8e6e0;
+ scroll-snap-type:x mandatory;scrollbar-width:thin;
+ scrollbar-color:#b88d43 #d8d5cd;
+ -webkit-overflow-scrolling:touch;
+}
+.variant-images::-webkit-scrollbar{height:8px}
+.variant-images::-webkit-scrollbar-track{background:#d8d5cd;border-radius:10px}
+.variant-images::-webkit-scrollbar-thumb{background:#b88d43;border-radius:10px}
+.variant-thumb{
+ flex:0 0 calc(50% - 5px);width:calc(50% - 5px);min-width:0;
+ display:flex;align-items:center;justify-content:center;
+ scroll-snap-align:start;background:#fff;border:1px solid #d3d0c8;
+}
+.variant-thumb img{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:auto;object-fit:contain}
+.variant-info{padding:20px}
+.variant-info p{min-height:0}
+@media(max-width:760px){
+ .variant-grid{grid-template-columns:1fr;gap:16px}
+ .variant-thumb{flex-basis:78%;width:78%}
+ .variant-thumb img{max-height:340px}
+ .variant-images{gap:8px;padding:8px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .variant-thumb{flex-basis:70%;width:70%}
+}
+
+/* Konsultasi WhatsApp masuk ke dalam menu hamburger pada layar kecil */
+.mobile-wa-menu{display:none}
+@media(max-width:600px){
+ .nav>.navbtn{display:none}
+ .links.open .mobile-wa-menu{
+   display:block;margin-top:10px;padding:13px 12px;
+   background:#d8b36a;color:#17130b;border:0;
+   text-align:center;font-weight:900;letter-spacing:.35px;
+ }
+}
 </style>
 <script>
 (function(){
